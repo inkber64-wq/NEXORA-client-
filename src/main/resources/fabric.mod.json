@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nexora",
+  "version": "${version}",
+  "name": "NEXORA Client",
+  "description": "A modular client-side interface and HUD for Minecraft 26.3.",
+  "authors": ["NEXORA Team"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.nexora.client.NexoraClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
