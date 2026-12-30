@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+GRADLE_VERSION=9.7.1
+BOOT_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}/nexora-bootstrap"
+GRADLE_BIN="$BOOT_DIR/gradle-$GRADLE_VERSION/bin/gradle"
+if [ ! -x "$GRADLE_BIN" ]; then
+  mkdir -p "$BOOT_DIR"
+  ZIP="$BOOT_DIR/gradle-$GRADLE_VERSION-bin.zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "$ZIP"
+  else
+    wget -O "$ZIP" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+  fi
+  unzip -q -o "$ZIP" -d "$BOOT_DIR"
+fi
+exec "$GRADLE_BIN" "$@"
